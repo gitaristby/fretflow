@@ -1,0 +1,368 @@
+/* Top bar and its navigation, plus the floating info card the card and
+   the library rows open. */
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  border-bottom: 1px solid var(--color-border);
+  background: rgba(8, 11, 16, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  width: 100%;
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--shell-gutter);
+  min-height: var(--topbar-h);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex: none;
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.01em;
+}
+
+.brand:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.brand__mark {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--color-accent-line);
+  border-radius: var(--radius-xs);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--text-md);
+  line-height: 1;
+}
+
+.brand__tag {
+  display: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-sm);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.nav__link:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav__link--active {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  min-width: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-h);
+  min-height: var(--control-h);
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.icon-btn--bordered {
+  border-color: var(--color-border-strong);
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--touch-target);
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+}
+
+.profile-link:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(140deg, var(--color-accent), var(--color-link));
+  color: var(--color-on-accent);
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.avatar--lg {
+  width: 64px;
+  height: 64px;
+  font-size: var(--text-2xl);
+}
+
+.username {
+  max-width: 150px;
+  overflow: hidden;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- info button and floating card ---------- */
+
+.info {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.info__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--color-bg-soft);
+  color: var(--color-text-muted);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: var(--text-xs);
+  font-style: italic;
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  cursor: help;
+}
+
+/* 22px is the visual size; a 44px hit area keeps it usable on touch. */
+.info__btn::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+}
+
+.info__btn:hover,
+.info__btn[aria-expanded="true"] {
+  border-color: var(--color-accent-line);
+  color: var(--color-accent);
+}
+
+/* Fixed coordinates keep the card out of the table's box and page shell. */
+.info-panel > .track {
+  border: 0;
+  background: transparent;
+}
+
+.info-panel {
+  display: block;
+  position: fixed;
+  z-index: var(--z-info);
+  width: min(380px, calc(100vw - var(--space-6)));
+  max-height: calc(100vh - var(--space-6));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+  text-align: left;
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- responsive ---------- */
+
+@media (min-width: 1080px) {
+  .brand__tag {
+    display: inline;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .topbar__inner {
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .topbar__nav {
+    order: 3;
+    width: 100%;
+    margin: 0 calc(var(--shell-gutter) * -1);
+    padding: 0 var(--shell-gutter) var(--space-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topbar__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav {
+    width: max-content;
+  }
+}
+
+@media (pointer: coarse) {
+  .nav__link {
+    min-height: var(--touch-target);
+  }
+}
+
+/* Landscape phones: roughly 390px of height, so the floating info card would
+   start scrolling. The viewport is wide instead of tall, so the panel gets
+   wider and packs its rows tighter. Scoped to .info-panel: grid cards in the
+   catalog and the profile keep their normal density. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .info-panel {
+    /* Wider card keeps the chips and the stats on one row each. */
+    width: min(520px, calc(100vw - var(--space-5)));
+    max-height: calc(100dvh - var(--space-4));
+  }
+
+  .info-panel > .track {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  .info-panel .track__title {
+    font-size: var(--text-md);
+  }
+
+  .info-panel .chips {
+    gap: 2px var(--space-1);
+  }
+
+  .info-panel .chip {
+    padding: 1px var(--space-1);
+  }
+
+  .info-panel .track__params-toggle {
+    min-height: 0;
+    padding: 0 var(--space-2);
+  }
+
+  .info-panel .stats {
+    grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+    gap: 0 var(--space-2);
+    padding: var(--space-2);
+  }
+
+  .info-panel .stat dd {
+    font-size: var(--text-base);
+  }
+
+  .info-panel .track__actions {
+    gap: var(--space-1);
+  }
+
+  .info-panel .track__actions > .btn,
+  .info-panel .track__actions-row > .btn {
+    padding: var(--space-1) var(--space-2);
+  }
+}
+
+@media (max-width: 640px) {
+  .username,
+  .topbar__register {
+    display: none;
+  }
+
+  .nav__link {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .profile-head__actions {
+    margin-left: 0;
+  }
+
+  /* On phones the dock moves to the bottom edge, where the thumb already is;
+     the slide-in follows the new edge. */
+  .player-dock {
+    top: auto;
+    right: var(--space-3);
+    bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px));
+    left: var(--space-3);
+    width: auto;
+  }
+
+  .player-dock-enter-from,
+  .player-dock-leave-to {
+    transform: translateY(8px);
+  }
+
+  .toast-host {
+    top: calc(var(--topbar-h) + var(--space-8));
+    right: var(--space-3);
+    left: var(--space-3);
+    width: auto;
+  }
+}

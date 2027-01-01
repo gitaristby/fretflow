@@ -1,0 +1,273 @@
+/* Admin panel: a section list on the left, the chosen section on the right.
+   The list keeps 30% of the width and becomes a full-width strip on narrow
+   screens; the form itself uses the primitives (`card`, `field`, `input`). */
+
+.admin {
+  display: grid;
+  grid-template-columns: minmax(200px, 30%) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.admin__nav {
+  position: sticky;
+  top: calc(var(--topbar-h) + var(--space-4));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.admin__nav-title {
+  padding: var(--space-1) var(--space-3) var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.admin__section {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin__section:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.admin__section[aria-current="true"] {
+  border-color: var(--color-accent-line);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.admin__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.admin__status {
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+.admin__status--error {
+  color: var(--color-danger);
+}
+
+.admin__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.admin__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.admin__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-3);
+  border-left: 2px solid transparent;
+}
+
+.admin__row--dirty {
+  border-left-color: var(--color-accent-line);
+}
+
+.admin__row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.admin__badge {
+  margin-left: var(--space-2);
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+}
+
+.admin__reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-link);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.admin__reset:hover {
+  text-decoration: underline;
+}
+
+.admin__reset:disabled {
+  color: var(--color-text-faint);
+  cursor: default;
+  text-decoration: none;
+}
+
+.admin__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.admin__number {
+  width: 140px;
+}
+
+.admin__bank {
+  width: auto;
+  min-width: 220px;
+}
+
+.admin__unit {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.admin__meta {
+  color: var(--color-text-faint);
+  font-size: var(--text-xs);
+  line-height: var(--leading-snug);
+}
+
+.admin__volumes-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.admin__subtitle {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+}
+
+/* Kept without overflow so the NumberSlider range popup is not clipped. */
+.admin__volumes {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.admin__volume-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  border-left: 2px solid transparent;
+}
+
+.admin__volume-row:last-child {
+  border-bottom: 0;
+  border-bottom-left-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+.admin__volume-row--dirty {
+  border-left-color: var(--color-accent-line);
+}
+
+.admin__volume-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.admin__volume-control {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.admin__volume-control .admin__number {
+  width: 110px;
+}
+
+.admin__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* Unsaved edits float the save/cancel pair near the top-right corner until the
+   in-place action row scrolls into view. */
+.admin__actions--floating {
+  position: fixed;
+  top: calc(var(--topbar-real-h, var(--topbar-h)) + var(--space-4));
+  right: var(--space-4);
+  z-index: var(--z-sticky);
+  margin-top: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.admin__readonly {
+  display: grid;
+  grid-template-columns: minmax(140px, max-content) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.admin__readonly dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.admin__readonly dd {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 860px) {
+  .admin {
+    grid-template-columns: 1fr;
+  }
+
+  .admin__nav {
+    position: static;
+  }
+
+  .admin__readonly {
+    grid-template-columns: 1fr;
+  }
+}

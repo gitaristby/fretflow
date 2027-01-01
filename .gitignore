@@ -1,0 +1,42 @@
+# Python
+pytest-of-*/
+fretflow-tests-*/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.log
+
+# Backend artifacts
+backend/app/static/
+data/
+# The compact chord dictionary is committed with the application sources.
+!backend/app/data/
+*.db
+*.db-journal
+*.sqlite3
+
+# E2E artefacts (Playwright)
+.e2e_tmp/
+test-results/
+playwright-report/
+
+# Local config
+.env
+.env.local
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

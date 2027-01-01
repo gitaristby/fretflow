@@ -1,0 +1,806 @@
+{
+  "app": {
+    "name": "FretFlow",
+    "tagline": "Guitar melody generator and social library"
+  },
+  "nav": {
+    "generator": "Generator",
+    "catalog": "Catalog",
+    "library": "Library",
+    "import": "Import"
+  },
+  "auth": {
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Sign in to generate and keep tracks",
+      "submit": "Sign in",
+      "noAccount": "No account yet?",
+      "toRegister": "Create one"
+    },
+    "register": {
+      "title": "Sign up",
+      "subtitle": "An account keeps your generated tracks",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "toLogin": "Sign in"
+    },
+    "fields": {
+      "username": "Username",
+      "login": "E-mail or username",
+      "email": "E-mail",
+      "password": "Password"
+    },
+    "hints": {
+      "username": "3–32 characters: letters, digits, underscore",
+      "password": "At least 8 characters"
+    },
+    "logout": "Sign out",
+    "backToCatalog": "Back to the catalog"
+  },
+  "home": {
+    "title": "FretFlow: guitar melodies and a trainer",
+    "subtitle": "Melodies, tabs and fretboard practice in one place",
+    "about": "FretFlow writes guitar melodies with accompaniment from your settings — key, mode, form, tempo and seed. Every track lands in your library and opens in the trainer: a fretboard with notes and tabs, a metronome and a gradual speed-up. You can also upload your own MIDI files and pick the voices for the fretboard. Tracks are public: browse other people's, like them and send the settings of any track back to the generator with one click.",
+    "toGenerator": "Open the generator",
+    "toCatalog": "Catalog",
+    "toLibrary": "Library",
+    "createAccount": "Create an account",
+    "signIn": "Sign in",
+    "featuresTitle": "What FretFlow does",
+    "features": {
+      "generator": {
+        "title": "Melody generator",
+        "text": "Key, mode, form, tempo and seed become a finished track with backing."
+      },
+      "trainer": {
+        "title": "Fretboard trainer",
+        "text": "Notation, tabs, metronome and gradual speed-up: practise any track at your own pace."
+      },
+      "import": {
+        "title": "Your own MIDI",
+        "text": "Upload a file, pick the voices for the fretboard, and the hub assembles the rest."
+      }
+    },
+    "publicNote": "Every track is public: listen to other people's songs, like them and reopen any track's settings in the generator with one click."
+  },
+  "generator": {
+    "title": "Generator",
+    "subtitle": "Parameters and seed are rolled at random on every visit — tweak what you need and generate",
+    "result": "Result",
+    "placeholder": "Adjust the parameters and press Generate.",
+    "placeholderTitle": "Your track will appear here",
+    "formTitle": "Generator form",
+    "seed": "Seed",
+    "randomSeed": "Random seed",
+    "bpm": "Tempo, BPM",
+    "groups": {
+      "seed": "Seed",
+      "key": "Key and mode",
+      "tempo": "Tempo and length",
+      "form": "Form, solo and 16ths",
+      "extras": "Extra instruments"
+    },
+    "key": "Key",
+    "mode": "Mode",
+    "borrowed": "Borrowed chords",
+    "bars": "Bars",
+    "form": "Form",
+    "strings": "Active strings",
+    "density": "16th density",
+    "densityAuto": "Auto",
+    "extraInstrumentsAuto": "Auto",
+    "densityValue": "Number of 16ths",
+    "densityMaxTip": "Current maximum: {max} — {perBar} sixteenths per bar.",
+    "duration": "Expected duration",
+    "totalBars": "Total bars: {count}",
+    "submit": "Generate",
+    "generating": "Generating…",
+    "saved": "Done: the track is saved, its card is in the hub."
+  },
+  "library": {
+    "title": "Library",
+    "subtitle": "Tracks you generated or imported",
+    "likedSubtitle": "Tracks you liked",
+    "tabsLabel": "Library sections",
+    "tabs": {
+      "mine": "My tracks",
+      "liked": "Liked"
+    },
+    "empty": "Nothing here yet. Generate your first track.",
+    "toGenerator": "Go to generator",
+    "toCatalog": "Open the catalog",
+    "likedEmptyTitle": "No liked tracks yet",
+    "likedEmpty": "Like tracks in the catalog and they will show up here.",
+    "page": "Page {page} of {pages}",
+    "prev": "Previous",
+    "next": "Next",
+    "total": "Tracks: {count}",
+    "loading": "Loading tracks…",
+    "import": "Import MIDI",
+    "loadFailed": "Could not load the library",
+    "emptyTitle": "Your library is empty",
+    "pagination": "Library pages"
+  },
+  "catalog": {
+    "title": "Track catalog",
+    "subtitle": "Random generated tracks from the community: listen and open them in the trainer.",
+    "filtersTitle": "Catalog filters",
+    "key": "Key",
+    "mode": "Mode",
+    "tempo": "Tempo",
+    "strings": "Active strings",
+    "stringsRange": "strings {range}",
+    "anyKey": "Any key",
+    "anyMode": "Any mode",
+    "anyTempo": "Any tempo",
+    "noOptions": "No options yet",
+    "apply": "Show",
+    "reset": "Reset",
+    "found": "Tracks found: {count}",
+    "sample": "Showing {shown} of {total} — a random sample",
+    "shuffle": "Show others",
+    "loading": "Loading tracks…",
+    "empty": "Nothing matches these filters.",
+    "bands": {
+      "slow": "Slow",
+      "moderate": "Moderate",
+      "brisk": "Brisk",
+      "fast": "Fast"
+    },
+    "filtersFailed": "Filters failed to load",
+    "loadFailed": "Could not load the catalog",
+    "emptyTitle": "Nothing matched these filters"
+  },
+  "profile": {
+    "title": "Profile",
+    "loading": "Loading profile…",
+    "joined": "On FretFlow since {date}",
+    "tracksCount": "Tracks: {count}",
+    "limitsTitle": "Limits",
+    "limitsHint": "How many generations and how much disk space the account has left.",
+    "limitsExempt": "The limits do not apply to this account: it is a dev swarm bot.",
+    "generationsHour": "Generations per hour",
+    "generationsDay": "Generations per day",
+    "diskUsage": "Disk used",
+    "usageCount": "{used} of {limit}",
+    "diskUsageValue": "{used} of {limit}",
+    "sizeKb": "KB",
+    "sizeMb": "MB",
+    "library": "My library",
+    "generated": "Generated",
+    "feedTitle": "Activity",
+    "feedHint": "Tracks this user generated or imported, and tracks they liked.",
+    "feedEmpty": "No activity yet.",
+    "tracksTitle": "Latest tracks",
+    "tracksEmpty": "This user has no tracks yet.",
+    "showMore": "Show more",
+    "backToCatalog": "Catalog",
+    "notFoundTitle": "Profile not found",
+    "notFound": "There is no such user: the link may be outdated or the name changed.",
+    "loadFailed": "Could not open the profile"
+  },
+  "feed": {
+    "createdGenerated": "created a track",
+    "createdImported": "imported a track",
+    "liked": "liked the track",
+    "by": "by"
+  },
+  "upload": {
+    "title": "Import MIDI",
+    "subtitle": "Upload your own MIDI file, pick the voices and add a track to the library.",
+    "drop": "Drop a .mid file here",
+    "choose": "Choose a file",
+    "uploading": "Uploading…",
+    "hint": "MIDI only, up to {mb} MB. The tempo must not change within the file.",
+    "back": "Back to library",
+    "errors": {
+      "type": "A .mid or .midi file is required.",
+      "tooLarge": "The file exceeds the size limit."
+    },
+    "failedTitle": "The file was not accepted",
+    "tips": {
+      "format": "Format 0 or 1, up to 1 MB.",
+      "tempo": "One tempo for the whole file: tempo changes are rejected.",
+      "voices": "After uploading you pick the voices and one of them for the fretboard."
+    }
+  },
+  "import": {
+    "title": "Pick the voices",
+    "subtitle": "Check the voices to import and pick the one for the fretboard.",
+    "loading": "Opening the file…",
+    "back": "Back to library",
+    "toUpload": "Another file",
+    "fileFallback": "MIDI file",
+    "expired": "The draft was not found or has expired. Upload the file again.",
+    "expiredTitle": "Draft expired",
+    "loadFailed": "Could not open the file",
+    "loadError": "The file is unavailable or broken. Upload it again.",
+    "noVoicesTitle": "The file has no notes",
+    "noVoices": "None of the tracks has a voice with notes.",
+    "retry": "Try again",
+    "bankMissing": "Listening is unavailable: the server has no SoundFont bank installed. Picking voices still works without sound.",
+    "chips": {
+      "tempo": "Tempo {bpm}",
+      "timeSignature": "Time signature {signature}",
+      "duration": "Duration {duration}",
+      "voices": "{count} {noun}"
+    },
+    "table": {
+      "include": "Import",
+      "display": "On fretboard",
+      "voice": "Voice",
+      "notes": "Notes",
+      "listen": "Audio"
+    },
+    "voice": {
+      "defaultName": "Track {number}",
+      "channel": "channel {number}",
+      "nameWithChannel": "{name} · channel {channel}",
+      "defaultInstrument": "instrument",
+      "drumsHint": "drums: not shown on the fretboard",
+      "outOfRange": "{count} {noun} outside the fretboard",
+      "outOfRangeTitle": "Standard tuning E2–D6, 22 frets",
+      "notes": "{count} {noun}",
+      "badge": {
+        "piano": "piano",
+        "chromatic percussion": "percussion",
+        "organ": "organ",
+        "guitar": "guitar",
+        "bass": "bass",
+        "strings": "strings",
+        "ensemble": "ensemble",
+        "brass": "brass",
+        "reed": "reed",
+        "pipe": "pipe",
+        "synth lead": "synth",
+        "synth pad": "synth",
+        "synth effects": "synth",
+        "ethnic": "ethnic",
+        "percussive": "percussion",
+        "sound effects": "effects",
+        "drums": "drums"
+      }
+    },
+    "aria": {
+      "include": "Import: {name}",
+      "display": "Show on fretboard: {name}",
+      "playVoice": "Preview: {name}",
+      "stopVoice": "Stop: {name}",
+      "playAll": "Preview every voice",
+      "stopAll": "Stop preview"
+    },
+    "actions": {
+      "selected": "{included} of {total} {noun}",
+      "playAll": "Play all",
+      "stop": "Stop",
+      "importing": "Importing…",
+      "import": "Import",
+      "imported": "Imported"
+    },
+    "selectionHints": {
+      "empty": "Include at least one voice.",
+      "noMelodic": "No melodic voice is included — there is nothing to show on the fretboard.",
+      "displayMissing": "Pick a fretboard voice among the included ones.",
+      "displayNotIncluded": "The fretboard voice must be included.",
+      "displayDrums": "Drums cannot be shown on the fretboard — pick another voice."
+    },
+    "warnings": {
+      "noTempo": "The file has no tempo — 120 BPM assumed.",
+      "multipleTempos": "The tempo changes — the first one is used.",
+      "oddTimeSignature": "Unusual time signature.",
+      "multipleTimeSignatures": "The time signature changes — the first one is used."
+    },
+    "audio": {
+      "noBank": "Preview is unavailable: the server has no SoundFont bank installed.",
+      "unsupported": "Preview is unavailable: the browser does not support Web Audio.",
+      "failed": "Preview is unavailable: the sound bank failed to load."
+    },
+    "toast": {
+      "audioUnavailable": "Preview is unavailable",
+      "audioFailed": "The sound bank failed to load — preview is off."
+    },
+    "plural": {
+      "voices": "voice | voices",
+      "notes": "note | notes"
+    }
+  },
+  "view": {
+    "label": "Track list view",
+    "grid": "Tiles",
+    "table": "Table"
+  },
+  "table": {
+    "title": "Title",
+    "caption": "Tracks table",
+    "actions": "Actions",
+    "sortBy": "Sort by: {column}"
+  },
+  "track": {
+    "info": "Track info",
+    "openInGenerator": "Open in generator",
+    "listen": "Listen",
+    "take": "Take",
+    "takeHint": "Copy the track into your library",
+    "saveHint": "Save the preview into your library",
+    "takeGuest": "Sign in to take the track into your library.",
+    "showSettings": "More settings",
+    "hideSettings": "Hide settings",
+    "practice": "Practice",
+    "practiceGuest": "Sign in to open the trainer.",
+    "download": "Download",
+    "downloadMidi": "MIDI",
+    "downloadMusicxml": "MusicXML",
+    "downloadGp": "Guitar Pro (.gp5)",
+    "rename": "Rename",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete this track?",
+    "renameLabel": "Track title",
+    "like": "Like",
+    "likeGuest": "Sign in to like tracks.",
+    "unlike": "Remove like",
+    "imported": "Import",
+    "voices": "Voices: {included} of {source}",
+    "seed": "Seed",
+    "bpm": "BPM",
+    "key": "Key",
+    "mode": "Mode",
+    "form": "Form",
+    "bars": "Bars",
+    "strings": "Strings",
+    "stringsRange": "strings {range}",
+    "outro": "Outro",
+    "borrowed": "Borrowed",
+    "n16": "16ths",
+    "range": "Range",
+    "notes": "Notes",
+    "secs": "Seconds",
+    "totalBars": "Total bars",
+    "generated": "Generated",
+    "extraInstruments": "Extra instruments",
+    "extraInstrumentsCount": "Extra instruments: {count}",
+    "instrumentCopies": "{name} ×{total}"
+  },
+  "instruments": {
+    "piano": "Piano",
+    "steel_guitar": "Steel Guitar",
+    "nylon_guitar": "Nylon Guitar",
+    "clean_guitar": "Clean Guitar",
+    "electric_piano": "Electric Piano",
+    "finger_bass": "Finger Bass",
+    "violin": "Violin",
+    "cello": "Cello",
+    "pizzicato": "Pizzicato Strings",
+    "strings": "Strings",
+    "flute": "Flute",
+    "clarinet": "Clarinet",
+    "tenor_sax": "Tenor Sax",
+    "trumpet": "Trumpet"
+  },
+  "player": {
+    "loading": "Loading…",
+    "pause": "Pause",
+    "resume": "Resume",
+    "seek": "Playback position",
+    "tempo": "Tempo",
+    "repeat": "Repeat track",
+    "play": "Listen",
+    "volume": "Volume",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "close": "Close player",
+    "expand": "Expand player",
+    "collapse": "Collapse player",
+    "noBank": "Listening is unavailable: the server has no SoundFont bank.",
+    "errors": {
+      "audio_unsupported": "This browser does not support Web Audio.",
+      "audio_worklet": "This browser does not support AudioWorklet, so listening is unavailable.",
+      "bank_failed": "Could not load the SoundFont bank.",
+      "midi_failed": "Could not load the MIDI file."
+    },
+    "label": "Player"
+  },
+  "practice": {
+    "title": "Practice",
+    "subtitle": "Play the track against the fretboard trainer",
+    "loading": "Opening the track…",
+    "download": "Download MIDI",
+    "back": "Back to library",
+    "bankMissing": "Listening is unavailable: the server has no SoundFont bank installed. Download the MIDI file and open it in your own player.",
+    "notFoundTitle": "Track not found",
+    "loadFailed": "Could not open the track",
+    "status": {
+      "ready": "Ready to play",
+      "finished": "Finished"
+    },
+    "bar": {
+      "now": "Bar {n}",
+      "nowPaused": "Bar {n} — paused",
+      "label": "Bar {n}",
+      "labelIncomplete": "Bar {n} (incomplete)"
+    },
+    "play": {
+      "play": "Play",
+      "pause": "Pause",
+      "playTitle": "Play (Space)",
+      "pauseTitle": "Pause (Space)"
+    },
+    "restart": {
+      "title": "To start (R)",
+      "aria": "To start"
+    },
+    "sound": {
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "muteTitle": "Mute (M)",
+      "unmuteTitle": "Unmute (M)"
+    },
+    "extra": {
+      "buttonTitle": "Bars and settings",
+      "buttonAria": "Bars and settings"
+    },
+    "seek": {
+      "aria": "Playback position"
+    },
+    "stage": {
+      "aria": "Guitar fretboard with notes",
+      "speedFlash": "{bpm} BPM ({speed} %)"
+    },
+    "bars": {
+      "rulerAria": "Bars"
+    },
+    "labels": {
+      "frets": "Frets",
+      "notes": "Notes",
+      "field": "Labels"
+    },
+    "chords": {
+      "field": "Chords",
+      "title": "Show the current chord from MIDI markers"
+    },
+    "chord": {
+      "aria": "Fingerings for chord {symbol}",
+      "diagramAria": "Fingering for {symbol}, option {current} of {total}",
+      "close": "Close",
+      "prev": "Previous fingering",
+      "next": "Next fingering",
+      "counter": "{current} / {total}",
+      "loading": "Loading fingerings…",
+      "loadFailed": "Could not load fingerings",
+      "empty": "No fingerings found for this chord"
+    },
+    "speed": {
+      "field": "Speed"
+    },
+    "metronome": {
+      "field": "Metronome",
+      "off": "Off",
+      "sound": "Sound",
+      "soundPulse": "Sound + pulse",
+      "reducedMotion": "Pulse is unavailable: reduced motion is on"
+    },
+    "melodyMute": {
+      "label": "Quieter melody",
+      "title": "The track shown on the fretboard plays at half volume — handy for playing along (G)"
+    },
+    "volume": {
+      "field": "Volume",
+      "title": "Volume"
+    },
+    "legend": {
+      "aria": "Finger colors",
+      "fingers": "Fingers"
+    },
+    "hint": {
+      "play": "play",
+      "seek": "seek",
+      "restart": "to start",
+      "drag": "drag",
+      "bar": "bar",
+      "loop": "repeat",
+      "ramp": "ramp",
+      "mute": "sound",
+      "melody": "melody"
+    },
+    "ramp": {
+      "buttonTitle": "Speed ramp on repeats (T)",
+      "buttonAria": "Speed ramp on repeats",
+      "head": "Ramp on repeats",
+      "from": "From",
+      "to": "To",
+      "step": "Step per pass",
+      "reset": "Reset",
+      "summary": "{min} → {max} % · +{step} % per pass",
+      "off": "Off",
+      "needLoop": "Enable repeat",
+      "now": "Pass {pass} · now {speed} %",
+      "nowCeiling": "Pass {pass} · now {speed} % (ceiling)"
+    },
+    "loop": {
+      "wholeSong": "whole song",
+      "singleBar": "bar {n}",
+      "range": "bars {from}–{to}",
+      "buttonRange": "Repeat: {range}{off} (L)",
+      "buttonOn": "Repeat on (L)",
+      "buttonOff": "Repeat (L)",
+      "offSuffix": " · off",
+      "regionTitle": "Repeat: {range}"
+    },
+    "empty": {
+      "noTrack": "No track loaded",
+      "noNotes": "This track has no notes",
+      "writeCheck": "Check the MIDI file and the track layout"
+    },
+    "note": {
+      "outOfRange": "{name} · out of fretboard range",
+      "description": "{name} · {string} · {fret}"
+    },
+    "finger": {
+      "0": "open string",
+      "1": "index",
+      "2": "middle",
+      "3": "ring",
+      "4": "pinky"
+    },
+    "string": "{ordinal} string",
+    "frets": "{n} fret | {n} frets",
+    "titleLabels": {
+      "melody": "Melody",
+      "midi": "MIDI",
+      "bpm": "BPM"
+    },
+    "errors": {
+      "midi": "Could not read the track MIDI",
+      "bank": "The SoundFont failed to load — there will be no sound. Reload the page.",
+      "audio": "Audio unavailable: the browser does not support Web Audio"
+    }
+  },
+  "params": {
+    "mode": {
+      "major": "Major",
+      "minor": "Natural minor",
+      "harmonic_minor": "Harmonic minor",
+      "harmonic_major": "Harmonic major",
+      "dorian": "Dorian",
+      "phrygian": "Phrygian",
+      "lydian": "Lydian",
+      "mixolydian": "Mixolydian"
+    },
+    "form": {
+      "auto": "Auto",
+      "aa": "AA",
+      "aaba": "AABA",
+      "ab": "AB",
+      "abab": "ABAB",
+      "aabc": "AABC",
+      "aa_prime_b": "AA'B",
+      "aaba_prime": "AABA'",
+      "rondo": "ABACA",
+      "head_solo": "AA'A",
+      "aab": "AAB",
+      "abcd": "ABCD"
+    },
+    "borrowed": {
+      "off": "Off",
+      "auto": "Sometimes"
+    }
+  },
+  "common": {
+    "auto": "Auto",
+    "loading": "Loading…",
+    "retry": "Retry"
+  },
+  "validation": {
+    "required": "Required field",
+    "usernameFormat": "3–32 characters: letters, digits, underscore",
+    "passwordLength": "Password must be at least 8 characters",
+    "emailInvalid": "Enter a valid e-mail",
+    "titleLength": "Title must be 1 to 120 characters",
+    "bpmRange": "Tempo must be an integer between 40 and 160 BPM",
+    "seedRange": "Seed must be an integer between {min} and {max}",
+    "n16Range": "The 16th count must be an integer from 0 to {max}",
+    "borrowedDomain": "Borrowed chords: off or sometimes",
+    "formFits": "Form {form} does not fit this bar count"
+  },
+  "toast": {
+    "trackCreated": "Track generated",
+    "trackExisting": "This track already existed — opened it",
+    "trackRenamed": "Title updated",
+    "trackSaved": "Track added to your library",
+    "trackDeleted": "Track deleted",
+    "trackTaken": "Track added to your library",
+    "trackTakeExisting": "This track is already in your library",
+    "loggedIn": "Welcome!",
+    "loggedOut": "Signed out",
+    "registered": "Account created",
+    "trainerSettingsFailed": "Could not save the trainer settings. Please try again.",
+    "imported": "Track imported",
+    "importExisting": "This import already existed — opened it"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Cannot reach the server.",
+    "validation_error": "Please check the entered values.",
+    "validationField": "Please check this field: {field}.",
+    "username_taken": "This username is taken.",
+    "email_taken": "This e-mail is already registered.",
+    "conflict": "Someone changed this at the same time. Please try again.",
+    "invalid_credentials": "Wrong credentials.",
+    "unauthorized": "Please sign in.",
+    "forbidden": "Not enough permissions.",
+    "track_not_found": "Track not found.",
+    "midi_not_found": "MIDI file not found.",
+    "unsupported_scope": "This section is not available yet.",
+    "unsupported_offset": "The catalog has no pages — refresh the sample.",
+    "unsupported_filter": "Filters are only available in the catalog.",
+    "unsupported_kind": "This track cannot be taken into a library.",
+    "generator_failed": "The generator failed to create the track.",
+    "file_too_large": "The file is larger than 1 MB.",
+    "bad_midi": "This is not a valid MIDI file.",
+    "midi_format_unsupported": "MIDI format 2 is not supported.",
+    "midi_no_notes": "The file has no notes.",
+    "too_many_tracks": "The file has too many tracks.",
+    "too_many_notes": "The file has too many notes.",
+    "too_long": "The file is longer than two hours.",
+    "tempo_map_variable": "The tempo changes inside the file, so it cannot be practised.",
+    "import_quota": "You have reached the imported track limit.",
+    "import_rate_limited": "Too many uploads this hour. Please try again later.",
+    "like_rate_limited": "Too many likes in a row. Please wait a minute.",
+    "generation_rate_limited": "The generation limit is reached. Please try again later.",
+    "disk_quota": "The disk limit is reached. Delete tracks to free up space.",
+    "import_expired": "The draft has expired. Upload the file again.",
+    "import_invalid_selection": "The voice selection is invalid: it needs at least one melodic voice and one voice for the fretboard.",
+    "import_file_lost": "The draft file is missing. Upload it again.",
+    "not_found": "Resource not found.",
+    "user_not_found": "Profile not found.",
+    "http_error": "Server error."
+  },
+  "admin": {
+    "title": "Admin",
+    "link": "Admin",
+    "subtitle": "Hub settings: changes apply immediately and live in the database; the env provides the defaults.",
+    "sectionsLabel": "Sections",
+    "actionsLabel": "Settings actions",
+    "sections": {
+      "general": "General",
+      "generator": "Generator",
+      "trainer": "Trainer"
+    },
+    "groups": {
+      "limits": "User limits",
+      "imports": "MIDI import",
+      "security": "Sessions and cookies",
+      "sound": "Sound",
+      "trainer": "Trainer",
+      "generator": "Generator"
+    },
+    "volumes": {
+      "title": "Instrument volumes",
+      "hint": "Instrument loudness multiplier in the accompaniment, % of the common formula."
+    },
+    "fields": {
+      "generation_max_per_hour": "Generations per hour",
+      "generation_max_per_day": "Generations per day",
+      "disk_max_bytes_per_user": "Disk space",
+      "limits_exempt_bots": "Bots outside the limits",
+      "like_max_per_minute": "Likes per minute",
+      "import_max_per_hour": "Uploads per hour",
+      "import_max_tracks_per_user": "Imported tracks",
+      "import_max_bytes": "Upload size",
+      "session_ttl_days": "Session lifetime",
+      "cookie_secure": "HTTPS-only cookie",
+      "soundfont_bank": "SoundFont bank",
+      "generator_accompaniment_min": "Minimum extra instruments",
+      "generator_accompaniment_max": "Maximum extra instruments",
+      "generator_instrument_max_repeats": "Copies of one instrument",
+      "generator_volume_piano": "Volume: piano",
+      "generator_volume_steel_guitar": "Volume: steel guitar",
+      "generator_volume_nylon_guitar": "Volume: nylon guitar",
+      "generator_volume_clean_guitar": "Volume: clean electric guitar",
+      "generator_volume_electric_piano": "Volume: electric piano",
+      "generator_volume_finger_bass": "Volume: bass guitar",
+      "generator_volume_violin": "Volume: violin",
+      "generator_volume_cello": "Volume: cello",
+      "generator_volume_pizzicato": "Volume: pizzicato",
+      "generator_volume_strings": "Volume: strings",
+      "generator_volume_flute": "Volume: flute",
+      "generator_volume_clarinet": "Volume: clarinet",
+      "generator_volume_tenor_sax": "Volume: tenor sax",
+      "generator_volume_trumpet": "Volume: trumpet",
+      "generator_guitar_base_vel": "Guitar base velocity",
+      "generator_guitar_arc_vel": "Guitar arc rise",
+      "generator_guitar_arc_end": "Guitar arc end",
+      "generator_piano_vel_scale": "Piano loudness",
+      "generator_pan_min": "Pan: minimum",
+      "generator_pan_max": "Pan: maximum",
+      "generator_vel_ramp_start": "Dynamics ramp start",
+      "generator_vel_fade_end": "Dynamics fade end",
+      "generator_intro_pickup_chance": "Intro pickup chance",
+      "generator_half_chance": "Half-bar chord change chance",
+      "trainer_metronome_volume": "Metronome volume"
+    },
+    "hints": {
+      "generation_max_per_hour": "How many tracks an account may generate in a rolling hour.",
+      "generation_max_per_day": "How many tracks an account may generate in a rolling day.",
+      "disk_max_bytes_per_user": "Total size of one account's MIDI files.",
+      "limits_exempt_bots": "Accounts with the bot_ prefix skip the limits. Turn it off outside development.",
+      "like_max_per_minute": "Anti-spam: likes and unlikes per minute.",
+      "import_max_per_hour": "How many MIDI files may be uploaded in a rolling hour.",
+      "import_max_tracks_per_user": "How many imported tracks an account may keep.",
+      "import_max_bytes": "A bigger file is rejected (413).",
+      "session_ttl_days": "How long the session cookie lives; applies to new sessions.",
+      "cookie_secure": "Set it behind HTTPS only: the browser drops the cookie over plain http.",
+      "soundfont_bank": "A file in banks/. Applies immediately: the small bank of generated tracks is rebuilt when you save, no restart needed.",
+      "generator_accompaniment_min": "Fewest extra accompaniment tracks picked when instruments are chosen automatically.",
+      "generator_accompaniment_max": "Most extra accompaniment tracks in automatic selection. Applies to new generations.",
+      "generator_instrument_max_repeats": "How many copies of one instrument may appear in a track.",
+      "generator_guitar_base_vel": "Base velocity of the main guitar (MIDI 1..127) before accents and the arc.",
+      "generator_guitar_arc_vel": "How much loudness rises towards the middle of the piece, velocity units.",
+      "generator_guitar_arc_end": "How much loudness falls towards the last bar, velocity units.",
+      "generator_piano_vel_scale": "Piano loudness relative to the common formula, %.",
+      "generator_pan_min": "Left bound of the extra instruments' panorama, MIDI 0..127 (64 is centre).",
+      "generator_pan_max": "Right bound of the extra instruments' panorama, MIDI 0..127 (64 is centre).",
+      "generator_vel_ramp_start": "Loudness of a run's first note before the ramp, % of full.",
+      "generator_vel_fade_end": "Loudness at the end of a long run, % of full.",
+      "generator_intro_pickup_chance": "Chance that the intro gets a pickup motif, %.",
+      "generator_half_chance": "Share of bars whose second half takes the next bar's chord, %.",
+      "trainer_metronome_volume": "Metronome click volume in the trainer: 100 % is three times the original level. Applies on the next practice page load."
+    },
+    "units": {
+      "count": "pcs",
+      "days": "days",
+      "kib": "KiB",
+      "mib": "MiB",
+      "bank": "",
+      "percent": "%",
+      "level": "units"
+    },
+    "on": "on",
+    "off": "off",
+    "default": "default: {value}",
+    "overridden": "changed",
+    "changed": "{by}, {at}",
+    "changedGone": "account deleted",
+    "reset": "Reset",
+    "resetAll": "Reset everything to env",
+    "resetDone": "Value returned to the env one",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "saved": "Settings saved",
+    "loading": "Loading settings…",
+    "readonly": {
+      "title": "Env only",
+      "hint": "These values are read before the app starts: edit .env and restart the hub.",
+      "db_url": "Database",
+      "data_dir": "Data directory",
+      "soundfont_dir": "SoundFont library"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "subtitle": "The link may be outdated.",
+    "back": "Back home"
+  },
+  "aria": {
+    "switchLanguage": "Переключить язык",
+    "userMenu": "User menu",
+    "userProfile": "Profile of {username}",
+    "adminPanel": "Admin: restricted page",
+    "skipToContent": "Skip to content",
+    "home": "FretFlow — home",
+    "mainNav": "Main navigation",
+    "switchLanguageTo": "Switch to {language}",
+    "dismissToast": "Dismiss notification"
+  },
+  "lang": {
+    "en": "English",
+    "ru": "Russian"
+  },
+  "doc": {
+    "title": "{page} · {app}",
+    "titleRoot": "{app} — {tagline}",
+    "profile": "Profile {'@'}{username}"
+  }
+}

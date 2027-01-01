@@ -1,0 +1,117 @@
+/* Design tokens: the single source of values for the hub, the trainer, the
+   import page and the generator form: colour and semantics, type scale, the 4px
+   spacing step, radii, elevation, motion and layer order. Views and components
+   must not hard-code values that exist here.
+
+   Names are canonical (`--color-*`, `--space-*`, `--radius-*`, `--font-*`,
+   `--text-*`, `--shadow-*`, `--dur-*`, `--ease-*`, `--z-*`). Do not add aliases:
+   a second name for one value drifts away from the first at the next edit. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces and text */
+  --color-bg: #080b10;
+  --color-bg-soft: #0c1119;
+  --color-surface: #111722;
+  --color-surface-2: #151d2b;
+  --color-surface-3: #1b2433;
+  --color-border: #1e2a3b;
+  --color-border-strong: #2b3b53;
+  --color-text: #e6edf7;
+  --color-text-muted: #8ea0b8;
+  --color-text-faint: #7b8da4;
+  --color-on-accent: #0a1408;
+
+  /* Brand and semantics */
+  --color-accent: #8bf05f;
+  --color-accent-strong: #a3f77f;
+  --color-accent-soft: rgba(139, 240, 95, 0.12);
+  --color-accent-line: rgba(139, 240, 95, 0.35);
+  --color-link: #5eead4;
+  --color-link-soft: rgba(94, 234, 212, 0.1);
+  --color-danger: #ff6b6b;
+  --color-danger-strong: #ff8f8f;
+  --color-danger-soft: rgba(255, 107, 107, 0.12);
+  --color-danger-line: rgba(255, 107, 107, 0.45);
+  --color-danger-ink: #ffd7d7;
+  --color-warn: #e0a33e;
+  --color-warn-soft: rgba(224, 163, 62, 0.12);
+  --color-warn-line: rgba(224, 163, 62, 0.45);
+  --color-focus: #5eead4;
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas,
+    monospace;
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-4xl: clamp(30px, 4.2vw, 44px);
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing: one 4px step */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
+  --space-10: 72px;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.42);
+  --shadow-focus: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-focus);
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 260ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout */
+  --shell-max: 1200px;
+  --shell-gutter: var(--space-6);
+  --topbar-h: 56px;
+  --control-h: 40px;
+  --control-h-sm: 32px;
+  --touch-target: 44px;
+  --content-measure: 68ch;
+
+  /* Dark is the only theme: `color-scheme: dark` above keeps native controls
+     dark even when the OS asks for light, which is a deliberate choice. */
+
+  /* Layers */
+  --z-sticky: 20;
+  --z-float: 30;
+  --z-overlay: 40;
+  --z-toast: 60;
+  --z-info: 50;
+}

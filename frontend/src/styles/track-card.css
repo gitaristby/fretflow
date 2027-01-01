@@ -1,0 +1,360 @@
+/* Track card: head, corner buttons, download menu, like, library rows. */
+
+/* ---------- track card ---------- */
+
+.track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+}
+
+.track__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  /* Room for the corner button. */
+  padding-right: var(--space-7);
+}
+
+/* Two corner buttons (take + generator): the header needs room for both. */
+.track--two-corners .track__head,
+.track--two-corners .track__rename {
+  padding-right: calc(var(--space-7) + var(--control-h-sm) + var(--space-3));
+}
+
+.track__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.track__title {
+  min-width: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.track__sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.track__owner {
+  color: var(--color-text-muted);
+  font-weight: var(--weight-semibold);
+}
+
+.track__owner:hover {
+  color: var(--color-accent);
+}
+
+.track__rename {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-right: var(--space-7);
+}
+
+/* Corner group: the "take" button and the generator link. */
+.track__corners {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  /* Wide enough that the two 44px-touch hit areas do not overlap. */
+  gap: var(--space-3);
+}
+
+.track__corner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-h-sm);
+  height: var(--control-h-sm);
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-soft);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.track__corner:disabled {
+  opacity: 0.6;
+}
+
+/* Busy while the request flies. */
+.track__corner:disabled:not(.track__corner--locked) {
+  cursor: progress;
+}
+
+/* Guests see the same button, inactive: the tooltip explains the sign-in. */
+.track__corner--locked {
+  cursor: not-allowed;
+}
+
+.track__corner:disabled:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.track__corner::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: var(--radius-sm);
+}
+
+.track__corner:hover {
+  border-color: var(--color-accent-line);
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Styled tooltip instead of the native title one; label comes from data-tip. */
+.track__corner::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  right: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.track__corner:hover::after,
+.track__corner:focus-visible::after {
+  opacity: 1;
+}
+
+.track__params-toggle {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-h-sm);
+  padding: 0 var(--space-2);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
+
+.track__params-toggle:hover {
+  border-color: var(--color-accent-line);
+  color: var(--color-text);
+}
+
+/* Chips keep their own height: an expanded extra-instruments chip must not
+   stretch its neighbours in the same wrapping row. */
+.track .chips {
+  align-items: flex-start;
+}
+
+/* Extra instruments chip: a collapsed counter that expands into a vertical
+   list, so a long instrument set never stretches past the card edge. */
+.chip--extra {
+  max-width: 100%;
+  cursor: pointer;
+  text-align: left;
+  white-space: normal;
+}
+
+.chip--extra:hover {
+  border-color: var(--color-accent-line);
+  color: var(--color-text);
+}
+
+.chip--extra:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.chip--extra-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.extra-instruments__title {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+}
+
+.extra-instruments__line {
+  overflow-wrap: anywhere;
+}
+
+/* Two equal columns, not a wrapping flex row: the listen toggle swaps its label
+   (Listen / Pause / Resume / Loading…), and a flex row both re-flowed and handed
+   the space freed by the shorter label to its neighbours. Half the row each
+   ignores the label; "Download" and the owner row take a full row below. */
+.track__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.track__actions > .download-menu,
+.track__actions-row {
+  grid-column: 1 / -1;
+}
+
+/* Owner row: rename and delete under the shared actions. */
+.track__actions-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.track__actions-row > .btn {
+  flex: 1 1 auto;
+}
+
+/* Download menu: the trigger keeps the footer row, the list floats above the
+   card. */
+.download-menu {
+  position: relative;
+}
+
+.download-menu__trigger {
+  width: 100%;
+}
+
+/* Fixed, not absolute: the info-panel that hosts the library card scrolls
+   (`overflow: auto`), and an absolute list both grew a scrollbar there and was
+   clipped. A fixed one escapes the scroll box, so the coordinates come from the
+   trigger rect in `DownloadMenu.vue` (`left`/`top`/`min-width` inline). */
+.download-menu__list {
+  position: fixed;
+  z-index: var(--z-sticky);
+  margin: 0;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  box-shadow: var(--shadow-md);
+  list-style: none;
+}
+
+.download-menu__item {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xs);
+  color: var(--color-text);
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.download-menu__item:hover,
+.download-menu__item:focus-visible {
+  background: var(--color-surface-3);
+  text-decoration: none;
+}
+
+.download-menu__item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* ---------- like ---------- */
+
+.like {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--control-h-sm);
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.like:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-danger);
+}
+
+.like--active {
+  color: var(--color-danger);
+}
+
+.like:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.like[aria-busy="true"] {
+  cursor: progress;
+}
+
+.like__heart {
+  font-size: var(--text-lg);
+  line-height: 1;
+}
+
+.like__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- touch targets ---------- */
+
+@media (pointer: coarse) {
+  .like {
+    min-height: var(--touch-target);
+  }
+
+  .btn--icon.btn--small {
+    width: var(--touch-target);
+    min-height: var(--touch-target);
+  }
+
+  .track__corner {
+    width: var(--touch-target);
+    height: var(--touch-target);
+  }
+
+  .track--two-corners .track__head,
+  .track--two-corners .track__rename {
+    padding-right: calc(var(--space-7) + var(--touch-target) + var(--space-3));
+  }
+}

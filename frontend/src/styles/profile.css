@@ -1,0 +1,196 @@
+/* Profile header, feed and the auth screens. */
+
+/* ---------- profile ---------- */
+
+.profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.profile-head__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.profile-head__name {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  overflow-wrap: anywhere;
+}
+
+.profile-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* Per-user usage: three text rows with a thin budget bar each. */
+.usage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.usage__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.usage__item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+}
+
+.usage__label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.usage__value {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.usage__bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-border);
+}
+
+.usage__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+  transition: width 0.2s ease;
+}
+
+.usage__fill--full {
+  background: var(--color-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .usage__fill {
+    transition: none;
+  }
+}
+
+/* Compact event rows: no nested cards, long lists stay scannable. */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feed__item {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.feed__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+  line-height: 1;
+}
+
+.feed__icon--liked {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.feed__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.feed__text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-1);
+  line-height: var(--leading-normal);
+}
+
+.feed__user,
+.feed__track {
+  font-weight: var(--weight-semibold);
+}
+
+.feed__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* ---------- auth ---------- */
+
+.auth {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  padding-block: var(--space-6) var(--space-8);
+}
+
+.auth__card {
+  width: min(440px, 100%);
+}
+
+.auth__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.auth__title {
+  font-size: var(--text-2xl);
+  line-height: var(--leading-tight);
+}
+
+.auth__switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 991.98px) {
+  .feed__item {
+    padding: var(--space-3);
+  }
+}

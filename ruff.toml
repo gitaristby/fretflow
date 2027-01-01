@@ -1,0 +1,7 @@
+# Root ruff config. Style rules are deliberately not selected; formatting is
+# enforced separately by `ruff format --check`, which `scripts/check.py` runs
+# next to `ruff check` (line width and quote style are ruff's defaults).
+target-version = "py312"
+
+[lint]
+select = ["F", "E9"]

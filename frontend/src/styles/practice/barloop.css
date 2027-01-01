@@ -1,0 +1,152 @@
+/* ───────────────────────── bars & loop ───────────────────────── */
+
+.practice .bar-strip {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.practice .bar-ruler {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+  padding: 2px 1px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+
+.practice .bar-ruler::-webkit-scrollbar {
+  height: 4px;
+}
+
+.practice .bar-ruler::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.practice .bar-cell {
+  position: relative;
+  min-width: 28px;
+  height: 22px;
+  flex: 1 1 auto;
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  cursor: pointer;
+  /* The touch A–B gesture starts with a long press: the browser must not select
+     the number, show the iOS callout or zoom in, while the ruler still scrolls. */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-x;
+  transition:
+    color 0.14s ease,
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+
+.practice .bar-cell:hover {
+  border-color: var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--color-text);
+}
+
+.practice .bar-cell.is-active {
+  border-color: rgba(94, 234, 212, 0.42);
+  background: rgba(94, 234, 212, 0.14);
+  color: #d7fff8;
+}
+
+.practice .bar-cell.is-selected,
+.practice .bar-cell.is-selected.is-active {
+  border-color: rgba(139, 240, 95, 0.44);
+  background: rgba(139, 240, 95, 0.16);
+  color: #eaffdf;
+}
+
+/* Range start: armed by a plain click, by the first Shift+click or by a touch
+   long press, waits for the bar that closes the range (the same bar turns it
+   into a one-bar repeat). On a mouse it is only drawn while Shift is held,
+   because only then it is a click hint; on touch it stays until the range is
+   closed or a tap drops it. */
+.practice .bar-cell.is-anchor {
+  border-style: dashed;
+  border-color: rgba(139, 240, 95, 0.55);
+  color: #eaffdf;
+  box-shadow: inset 0 0 0 1px rgba(139, 240, 95, 0.28);
+}
+
+/* Range dragged out by a finger from the armed start bar, before release. */
+.practice .bar-cell.is-preview {
+  border-style: dashed;
+  border-color: rgba(139, 240, 95, 0.4);
+  background: rgba(139, 240, 95, 0.2);
+  color: #f2ffe9;
+}
+
+.practice .bar-cell.is-range-start {
+  box-shadow: inset 2px 0 0 var(--color-accent);
+}
+
+.practice .bar-cell.is-range-end {
+  box-shadow: inset -2px 0 0 var(--color-accent);
+}
+
+.practice .bar-cell.is-range-start.is-range-end {
+  box-shadow:
+    inset 0 0 0 1px rgba(139, 240, 95, 0.5),
+    0 0 14px rgba(139, 240, 95, 0.16);
+}
+
+/* Plate on the stage: sits above the grid and the strings, below the notes. */
+.practice .loop-region {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  border-right: 1px dashed rgba(139, 240, 95, 0.5);
+  border-left: 1px dashed rgba(139, 240, 95, 0.5);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(139, 240, 95, 0.11),
+      rgba(139, 240, 95, 0.045) 60%,
+      rgba(139, 240, 95, 0.09)
+    );
+  pointer-events: none;
+  will-change: transform;
+}
+
+.practice .loop-region-label {
+  position: absolute;
+  bottom: 5px;
+  left: 8px;
+  color: rgba(214, 255, 199, 0.75);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+@media (max-width: 992px) {
+  .practice .bar-cell {
+    min-width: 24px;
+    height: 20px;
+    padding: 0 5px;
+    font-size: 9.5px;
+  }
+}

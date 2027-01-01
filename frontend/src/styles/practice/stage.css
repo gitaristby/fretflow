@@ -1,0 +1,564 @@
+/* ───────────────────────── stage ───────────────────────── */
+
+.practice .stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 260px;
+  /* Drag scrubs the timeline, so the fretboard reads as a grab surface. */
+  cursor: grab;
+  touch-action: none;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba(139, 240, 95, 0.09), transparent 48%),
+    radial-gradient(ellipse at 78% 50%, rgba(76, 201, 240, 0.04), transparent 45%),
+    linear-gradient(180deg, #121823 0%, #0b1018 55%, #090d13 100%);
+  box-shadow:
+    inset 0 0 100px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 24px 70px rgba(0, 0, 0, 0.44);
+  isolation: isolate;
+  user-select: none;
+}
+
+.practice .stage.is-dragging {
+  cursor: grabbing;
+}
+
+.practice .stage::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 14%, transparent 86%, rgba(0, 0, 0, 0.18)),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0,
+      transparent 73px,
+      rgba(255, 255, 255, 0.012) 73px,
+      rgba(255, 255, 255, 0.012) 74px
+    );
+}
+
+.practice .stage-grid,
+.practice .lane-bands,
+.practice .strings,
+.practice .notes-layer,
+.practice .hit-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.practice .stage-grid {
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--beat-line, rgba(94, 234, 212, 0.055)) 0,
+      var(--beat-line, rgba(94, 234, 212, 0.055)) 1px,
+      transparent 1px,
+      transparent var(--beat-w, 160px)
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.075) 0,
+      rgba(255, 255, 255, 0.075) 1px,
+      transparent 1px,
+      transparent var(--bar-w, 640px)
+    );
+  background-position:
+    0 0,
+    0 0;
+  opacity: 0.9;
+}
+
+.practice .lane-bands {
+  z-index: 0;
+}
+
+.practice .lane-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 46px;
+  border-radius: 10px;
+  opacity: 0.72;
+  transform: translateY(-50%);
+}
+
+.practice .lane-band:nth-child(odd) {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.018) 12%,
+    rgba(255, 255, 255, 0.018) 88%,
+    transparent 100%
+  );
+}
+
+.practice .strings {
+  z-index: 1;
+}
+
+.practice .string-line {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(126, 140, 160, 0.22) 0%,
+    rgba(214, 226, 244, 0.58) 18%,
+    rgba(232, 241, 255, 0.7) 50%,
+    rgba(214, 226, 244, 0.58) 82%,
+    rgba(126, 140, 160, 0.22) 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.65),
+    0 0 10px rgba(255, 255, 255, 0.06);
+  transform: translateY(-50%);
+}
+
+.practice .chords-layer {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.practice .chord-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  padding: 0 9px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(8, 12, 18, 0.62);
+  color: #a9b7ca;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.55;
+  will-change: transform;
+}
+
+.practice .chord-chip.is-active {
+  border-color: rgba(255, 196, 84, 0.5);
+  background: rgba(24, 20, 8, 0.86);
+  color: #ffd27a;
+  opacity: 1;
+}
+
+.practice .chord-chip.is-past {
+  opacity: 0.3;
+}
+
+.practice .notes-layer {
+  z-index: 2;
+}
+
+.practice .note {
+  --note-color: var(--f1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  height: 34px;
+  align-items: center;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.practice .note-chip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: 34px;
+  flex: 1 1 auto;
+  place-items: center start;
+  padding: 0 7px;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 42%),
+    var(--note-color);
+  color: #07110d;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24),
+    0 3px 12px rgba(0, 0, 0, 0.46);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  transition:
+    transform 0.08s linear,
+    box-shadow 0.12s ease,
+    opacity 0.12s ease;
+}
+
+.practice .note-name-mode .note-chip {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+.practice .note.is-active .note-chip {
+  transform: scaleY(1.1);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+    0 0 26px color-mix(in srgb, var(--note-color) 80%, transparent),
+    0 4px 18px rgba(0, 0, 0, 0.55);
+}
+
+.practice .note.is-past {
+  opacity: 0.34;
+}
+
+.practice .note.is-past .note-chip {
+  transform: scaleY(0.94);
+}
+
+.practice .note.is-fallback .note-chip {
+  border: 1px dashed rgba(255, 255, 255, 0.55);
+  background: rgba(18, 24, 34, 0.85);
+  color: #dbe5f4;
+  box-shadow: none;
+}
+
+.practice .finger-0 {
+  --note-color: var(--f0);
+}
+.practice .finger-1 {
+  --note-color: var(--f1);
+}
+.practice .finger-2 {
+  --note-color: var(--f2);
+}
+.practice .finger-3 {
+  --note-color: var(--f3);
+}
+.practice .finger-4 {
+  --note-color: var(--f4);
+}
+
+.practice .playhead {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: 24%;
+  width: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.practice .playhead-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: linear-gradient(
+    180deg,
+    rgba(139, 240, 95, 0.12) 0%,
+    rgba(139, 240, 95, 0.75) 16%,
+    #d8ffc9 50%,
+    rgba(139, 240, 95, 0.75) 84%,
+    rgba(139, 240, 95, 0.12) 100%
+  );
+  box-shadow:
+    0 0 14px rgba(139, 240, 95, 0.55),
+    0 0 40px rgba(139, 240, 95, 0.2);
+}
+
+.practice .playhead-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -30px;
+  width: 60px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 240, 95, 0.035) 38%,
+    rgba(139, 240, 95, 0.1) 50%,
+    rgba(139, 240, 95, 0.035) 62%,
+    transparent
+  );
+  filter: blur(2px);
+}
+
+.practice .ball {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 24%;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffffff 0%, #d9ffd0 25%, var(--color-accent) 72%);
+  box-shadow:
+    0 0 0 5px rgba(139, 240, 95, 0.1),
+    0 0 24px rgba(139, 240, 95, 0.9),
+    0 2px 6px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition:
+    top 0.13s var(--ease-out),
+    opacity 0.18s ease,
+    scale 0.1s ease;
+  will-change: top, transform;
+}
+
+.practice .ball.is-visible {
+  opacity: 1;
+}
+
+.practice .ball.is-bouncing {
+  animation: practice-ball-bounce 0.22s var(--ease-out);
+}
+
+@keyframes practice-ball-bounce {
+  0% {
+    scale: 1;
+  }
+  38% {
+    scale: 1.55;
+    box-shadow:
+      0 0 0 8px rgba(139, 240, 95, 0.14),
+      0 0 34px rgba(139, 240, 95, 1),
+      0 2px 6px rgba(0, 0, 0, 0.55);
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.practice .string-labels {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  bottom: 0;
+  left: 14px;
+  width: 44px;
+  pointer-events: none;
+}
+
+.practice .string-label {
+  position: absolute;
+  left: 0;
+  display: grid;
+  width: 42px;
+  height: 25px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(9, 13, 20, 0.72);
+  color: #b9c6d9;
+  font-size: 9.5px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  transform: translateY(-50%);
+  backdrop-filter: blur(5px);
+}
+
+.practice .string-label:nth-child(1) {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #d9e2f0;
+}
+
+/* Metronome beat: a warm strip on the right edge of the neck, full height and
+   ~6 % of the width, vanishing between beats so the fretboard stays visible. */
+.practice .beat-pulse {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 6%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 176, 74, 0) 0%,
+    rgba(255, 176, 74, 0.32) 42%,
+    rgba(255, 190, 96, 0.72) 100%
+  );
+  box-shadow:
+    inset 0 0 22px rgba(255, 176, 74, 0.42),
+    0 0 26px rgba(255, 176, 74, 0.28);
+  animation: practice-beat-pulse 0.24s ease-out both;
+  will-change: opacity;
+}
+
+@keyframes practice-beat-pulse {
+  0% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Speed of a new ramp pass: heartbeat flash over the middle of the neck. */
+.practice .speed-flash {
+  position: absolute;
+  z-index: 7;
+  top: 50%;
+  left: 50%;
+  color: var(--color-accent);
+  font-size: clamp(34px, var(--speed-flash-size, 80px), 125px);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0.75;
+  text-shadow: 0 0 28px rgba(139, 240, 95, 0.35);
+  transform: translate(-50%, -50%);
+  animation: practice-speed-flash 0.9s cubic-bezier(0.32, 0, 0.67, 0) both;
+  will-change: transform;
+}
+
+@keyframes practice-speed-flash {
+  0% {
+    transform: translate(-50%, -50%) scale(0.62);
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+}
+
+.practice .stage-topline {
+  position: absolute;
+  z-index: 7;
+  top: 12px;
+  right: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.practice .now-playing {
+  display: inline-flex;
+  height: 24px;
+  align-items: center;
+  padding: 0 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  background: rgba(8, 12, 18, 0.62);
+  color: #a9b7ca;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+}
+
+
+.practice .stage-shade {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 11, 16, 0.92) 0%,
+      rgba(8, 11, 16, 0.44) 6%,
+      transparent 14%,
+      transparent 88%,
+      rgba(8, 11, 16, 0.5) 96%,
+      rgba(8, 11, 16, 0.92) 100%
+    ),
+    linear-gradient(180deg, rgba(8, 11, 16, 0.23), transparent 16%, transparent 84%, rgba(8, 11, 16, 0.3));
+}
+
+.practice .hit-layer {
+  z-index: 4;
+}
+
+.practice .hit-ripple {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(139, 240, 95, 0.85);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: practice-hit-ripple 0.42s var(--ease-out) forwards;
+}
+
+@keyframes practice-hit-ripple {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.65);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.4);
+  }
+}
+
+.practice .empty-state {
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(11, 16, 24, 0.72);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  transform: translate(-50%, -50%);
+  backdrop-filter: blur(10px);
+}
+
+.practice .empty-state strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.practice .empty-state span {
+  display: block;
+}
+
+.practice .empty-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(139, 240, 95, 0.1);
+  font-size: 22px;
+}

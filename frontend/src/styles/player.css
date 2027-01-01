@@ -1,0 +1,322 @@
+/* Inline player and the floating transport, including their landscape mode. */
+
+/* ---------- inline MIDI player ---------- */
+
+/* `display: contents` keeps the listen button in the footer row while the
+   transport leaves the flow: with the card as its containing block it spans
+   the full card width and drops out of the bottom edge. */
+.player {
+  display: contents;
+}
+
+.player__toggle {
+  flex: 1 1 auto;
+}
+
+/* Floating transport pinned to the viewport corner: scrolling the catalog
+   never hides the controls. It sits in the right margin outside the centered
+   shell, so it does not cover the filters or the card grid on wide screens. */
+.player-dock {
+  position: fixed;
+  top: calc(var(--topbar-h) + var(--space-3));
+  right: var(--space-4);
+  z-index: var(--z-float);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: min(320px, calc(100vw - var(--space-8)));
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.player-dock-enter-active,
+.player-dock-leave-active {
+  transition:
+    transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.player-dock-enter-from,
+.player-dock-leave-to {
+  transform: translateY(-8px);
+  opacity: 0;
+}
+
+.player-dock__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.player-dock__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--weight-bold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-dock__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.player-dock__row--seek {
+  gap: var(--space-2);
+}
+
+.player-dock__volume {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.player-dock__volume .player__range {
+  flex: 1 1 auto;
+  min-width: 48px;
+}
+
+.player-dock__mute.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft, var(--color-surface-2));
+  color: var(--color-accent);
+}
+
+.player-dock__pct {
+  min-width: 34px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.player-dock__repeat {
+  margin-left: 0;
+}
+
+.player__seek {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.player__seek::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--fill, 0%),
+    var(--color-surface-3) var(--fill, 0%)
+  );
+}
+
+.player__seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-link);
+}
+
+.player__seek::-moz-range-track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-3);
+}
+
+.player__seek::-moz-range-progress {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+}
+
+.player__seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-link);
+}
+
+.player__time,
+.player__bpm {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.player__tempo {
+  display: inline-flex;
+  flex: none;
+  width: 100%;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.player__range {
+  flex: 1 1 auto;
+  min-width: 72px;
+  accent-color: var(--color-accent);
+}
+
+/* Repeat is a toggle: the pressed state must stay visible without hover. */
+.player__repeat {
+  flex: none;
+}
+
+.player__repeat.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft, var(--color-surface-2));
+  color: var(--color-accent);
+}
+
+.player__error {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+}
+
+/* Compact transport in the top bar (landscape phones, see the media query at the
+   end of this file): play/pause plus a passive progress bar that doubles as the
+   "expand" control. The full player opens as a sheet under the header. */
+.player-mini {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.player-mini__toggle {
+  flex: none;
+  width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+
+.player-mini__bar {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  /* The whole bar is the tap target, not only the line inside it. */
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  cursor: pointer;
+}
+
+.player-mini__bar:hover,
+.player-mini__bar:focus-visible {
+  background: var(--color-surface-2);
+}
+
+/* Passive on purpose: a slider inside the sticky header would fight the page
+   scroll and be a poor touch target. Seeking lives in the sheet. */
+.player-mini__track {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to right,
+    var(--color-accent) var(--fill, 0%),
+    var(--color-surface-3) var(--fill, 0%)
+  );
+}
+
+.player-mini__chevron {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  line-height: 1;
+}
+
+/* Landscape phones: about 390 px of height, so the floating transport would
+   cover the content it plays and sit between the header and the page. The
+   transport moves into the top bar (at this width the header already wraps the
+   nav onto its own row) and the full player opens as a sheet under the header.
+   The query mirrors `PLAYER_COMPACT_QUERY` in `constants/player.ts`; the two
+   must stay in sync. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 991.98px) {
+  .topbar__inner {
+    /* A phone held sideways puts the notch over the left or the right gutter. */
+    padding-left: max(var(--shell-gutter), env(safe-area-inset-left));
+    padding-right: max(var(--shell-gutter), env(safe-area-inset-right));
+  }
+
+  /* The row holds the links and, in landscape phones, the compact transport.
+     Only the links scroll: the transport must stay pinned inside the row. */
+  .topbar__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    margin: 0;
+    padding: 0 0 var(--space-1);
+    overflow: visible;
+  }
+
+  .topbar__nav .nav {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .topbar__nav .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .player-mini {
+    flex: none;
+    width: clamp(132px, 34vw, 260px);
+  }
+
+  /* The sheet hangs below the header, over the content, and does not push it
+     down: there is no vertical space to give. It anchors to the *measured*
+     header height, because `--topbar-h` is the nominal single-row 56 px. */
+  .player-dock.player-dock--sheet {
+    top: calc(var(--topbar-real-h, var(--topbar-h)) + 1px);
+    right: max(var(--space-3), env(safe-area-inset-right));
+    bottom: auto;
+    left: max(var(--space-3), env(safe-area-inset-left));
+    width: auto;
+    max-height: calc(
+      100dvh - var(--topbar-real-h, var(--topbar-h)) - var(--space-3)
+    );
+    overflow-y: auto;
+  }
+
+  .player-dock-enter-from,
+  .player-dock-leave-to {
+    transform: translateY(-8px);
+  }
+
+  /* Below the real header, not the nominal one: the wrapped header is twice as
+     tall and the toasts would cover the transport row. */
+  .toast-host {
+    top: calc(var(--topbar-real-h, var(--topbar-h)) + var(--space-2));
+  }
+}

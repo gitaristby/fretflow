@@ -1,0 +1,257 @@
+/* Generator form: field groups, the compact labels of a dense card, tooltips
+   and the groove preview button. The controls, banners and tokens themselves
+   come from the shared design system; the page layout lives in pages.css. */
+
+.generator-form {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 400px) {
+  .generator-form.card {
+    padding: var(--space-4);
+  }
+}
+
+/* --- groups of fields ---------------------------------------------------- */
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group + .group {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.group__title {
+  padding: 0;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* --- form grid ----------------------------------------------------------- */
+
+/* Two columns in every group, so fields line up across groups; the 16th
+   density is the only one spanning the whole row (`.field--wide`). */
+.form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.form__grid--single {
+  grid-template-columns: minmax(0, 260px);
+}
+
+@media (max-width: 380px) {
+  .form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+.extras-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+
+@media (max-width: 380px) {
+  .extras-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Local deviation from the shared field label: the form packs many fields into
+   one card, so its labels stay small and uppercase. `position: relative`
+   anchors `.tip-pop`; the label is as wide as the field, so a tooltip anchored
+   to it never leaves the card. */
+.generator-form .field__label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* --- warning tooltip ----------------------------------------------------- */
+
+.tip {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border: 1px solid var(--color-warn);
+  border-radius: 50%;
+  background: var(--color-warn-soft);
+  color: var(--color-warn);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: help;
+  outline: none;
+}
+
+.tip:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-warn-line);
+}
+
+/* Informational badge (the 16th-density limit) rather than a warning. */
+.tip--info {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-3);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.tip--info:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-border-strong);
+}
+
+/* Tooltip body: a sibling right after the badge inside `.field__label`, so it
+   is anchored to the field, not to the 17px badge. */
+.tip-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: var(--z-sticky);
+  width: max-content;
+  max-width: min(240px, 100%);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-3);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  letter-spacing: normal;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    visibility var(--dur-fast) var(--ease-out);
+}
+
+.tip:hover ~ .tip-pop,
+.tip:focus-visible ~ .tip-pop {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.select--warning {
+  border-color: var(--color-warn);
+}
+
+.seed-row,
+.density-row,
+.select-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.seed-row .input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The groove preview shares the row with its select: the select keeps the
+   width, the button hugs the edge like the seed die. */
+.select-row .select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.select-row .btn {
+  flex: 0 0 auto;
+}
+
+/* `loading` of the hidden preview: the bank may take a moment on first play. */
+.btn--icon.is-busy {
+  opacity: 0.6;
+}
+
+.density-row .input {
+  flex: 0 0 96px;
+}
+
+/* --- preview, banners, actions ------------------------------------------- */
+
+.preview {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+}
+
+.preview__value {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.preview__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.generator-form .banner {
+  margin-top: var(--space-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.actions .btn--primary {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 420px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .preview {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+  }
+}

@@ -1,0 +1,571 @@
+/* ───────────────────────── transport ───────────────────────── */
+
+.practice .transport {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 17px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 60%),
+    var(--color-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 10px 40px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(14px);
+}
+
+.practice .transport-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Settings drawer: the collapsed footer keeps only the control row, the bar
+   ruler and the settings slide out over the stage on hover/focus. */
+.practice .transport-extra {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  padding-bottom: 9px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(14px);
+  transition:
+    opacity 0.18s ease,
+    transform 0.26s var(--ease-out),
+    visibility 0.26s;
+}
+
+/* Hover-capable desktops slide the drawer out on hover/focus. On touch screens
+   `:focus-within` would keep it open after a dismiss, so there it is the
+   toggle button (`is-extra-open`) that owns the drawer. */
+@media (hover: hover) {
+  .practice .transport:hover .transport-extra,
+  .practice .transport:focus-within .transport-extra {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+/* Touch screens have no hover, so the toggle button owns the same drawer. */
+.practice .transport.is-extra-open .transport-extra {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* The ramp popover opens in the same place, so it wins over the drawer. */
+@media (hover: hover) {
+  .practice .transport.is-ramp-open .transport-extra {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.practice .transport-extra-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 17px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 60%),
+    var(--color-surface);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035),
+    0 -14px 44px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(14px);
+}
+
+.practice .play-btn {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 26%, rgba(255, 255, 255, 0.46), transparent 44%),
+    linear-gradient(145deg, var(--color-accent), #45d98c 75%);
+  color: #07110d;
+  box-shadow:
+    0 6px 22px rgba(139, 240, 95, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition:
+    transform 0.16s var(--ease-out),
+    box-shadow 0.16s ease,
+    filter 0.16s ease;
+}
+
+.practice .play-btn:hover {
+  filter: brightness(1.06);
+  transform: scale(1.04);
+  box-shadow:
+    0 8px 28px rgba(139, 240, 95, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.practice .play-btn:active {
+  transform: scale(0.97);
+}
+
+.practice .play-btn svg {
+  width: 24px;
+  height: 24px;
+}
+
+.practice .play-btn .icon-play {
+  margin-left: 2px;
+}
+
+.practice .play-btn .icon-pause {
+  display: none;
+}
+
+.practice.is-playing .play-btn .icon-play {
+  display: none;
+}
+
+.practice.is-playing .play-btn .icon-pause {
+  display: block;
+}
+
+.practice .icon-btn {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.02);
+  color: #a9b6c9;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease,
+    transform 0.16s ease;
+}
+
+.practice .icon-btn:hover {
+  border-color: var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text);
+}
+
+.practice .icon-btn:active {
+  transform: translateY(1px);
+}
+
+.practice .icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.practice .icon-btn.is-on {
+  border-color: rgba(139, 240, 95, 0.38);
+  background: rgba(139, 240, 95, 0.12);
+  color: var(--color-accent);
+  box-shadow: 0 0 18px rgba(139, 240, 95, 0.1);
+}
+
+/* Loop button: the icon is replaced by an "A→B" badge for a bar range. */
+.practice .loop-btn-label {
+  display: none;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.practice .loop-btn.has-range {
+  width: auto;
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 0 8px;
+}
+
+.practice .loop-btn.has-range svg {
+  display: none;
+}
+
+.practice .loop-btn.has-range .loop-btn-label {
+  display: block;
+}
+
+.practice .mute-btn .icon-muted {
+  display: none;
+}
+
+.practice .mute-btn.is-muted .icon-volume {
+  display: none;
+}
+
+.practice .mute-btn.is-muted .icon-muted {
+  display: block;
+}
+
+.practice .mute-btn.is-muted {
+  color: var(--color-danger);
+  border-color: rgba(255, 107, 107, 0.24);
+  background: rgba(255, 107, 107, 0.07);
+}
+
+.practice .time-display {
+  display: flex;
+  min-width: 88px;
+  align-items: baseline;
+  gap: 4px;
+  color: #dde6f4;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.practice .time-sep,
+.practice .time-total {
+  color: var(--color-text-faint);
+  font-weight: 600;
+}
+
+.practice .seek-wrap {
+  position: relative;
+  display: flex;
+  min-width: 60px;
+  flex: 1;
+  align-items: center;
+}
+
+.practice input[type="range"] {
+  --p: 0%;
+  width: 100%;
+  height: 18px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.practice input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--color-accent) 0%,
+    var(--color-accent) var(--p),
+    rgba(255, 255, 255, 0.1) var(--p),
+    rgba(255, 255, 255, 0.1) 100%
+  );
+}
+
+.practice input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.practice input[type="range"]::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.practice input[type="range"]::-webkit-slider-thumb {
+  width: 15px;
+  height: 15px;
+  margin-top: -4.5px;
+  appearance: none;
+  border: 2px solid #0b1017;
+  border-radius: 50%;
+  background: #f1ffe9;
+  box-shadow:
+    0 0 0 2px rgba(139, 240, 95, 0.26),
+    0 2px 8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s ease;
+}
+
+.practice input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+.practice input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid #0b1017;
+  border-radius: 50%;
+  background: #f1ffe9;
+  box-shadow:
+    0 0 0 2px rgba(139, 240, 95, 0.26),
+    0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.practice .transport-settings {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.practice .field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.practice select {
+  height: 28px;
+  padding: 0 27px 0 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, #75839a 50%) calc(100% - 12px) 11px / 4px 4px no-repeat,
+    linear-gradient(135deg, #75839a 50%, transparent 50%) calc(100% - 8px) 11px / 4px 4px no-repeat,
+    rgba(255, 255, 255, 0.035);
+  color: #cbd6e7;
+  font-size: 10.5px;
+  font-weight: 650;
+  outline: none;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease;
+}
+
+.practice select:hover {
+  border-color: var(--color-border-strong);
+  background-color: rgba(255, 255, 255, 0.065);
+}
+
+.practice select:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.practice select option {
+  background: #141b26;
+  color: var(--color-text);
+}
+
+.practice .switch-field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--color-text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.practice .switch-field input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.practice .switch {
+  position: relative;
+  display: inline-block;
+  width: 29px;
+  height: 17px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.practice .switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #9aa8bc;
+  transition:
+    transform 0.18s var(--ease-out),
+    background-color 0.18s ease;
+}
+
+.practice .switch-field input:checked + .switch {
+  border-color: rgba(139, 240, 95, 0.4);
+  background: rgba(139, 240, 95, 0.2);
+}
+
+.practice .switch-field input:checked + .switch::after {
+  background: #eaffdf;
+  transform: translateX(12px);
+}
+
+.practice .switch-field input:focus-visible + .switch {
+  outline: 2px solid var(--color-link);
+  outline-offset: 2px;
+}
+
+.practice .volume-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.practice .volume-field input[type="range"] {
+  width: 88px;
+  height: 16px;
+}
+
+.practice .volume-field input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+}
+
+.practice .volume-field input[type="range"]::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+}
+
+/* ───────────────────────── speed ramp ───────────────────────── */
+
+.practice .ramp {
+  position: relative;
+  display: flex;
+}
+
+.practice .ramp-panel {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  z-index: 40;
+  display: grid;
+  gap: 10px;
+  width: 250px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface-2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 18px 46px rgba(0, 0, 0, 0.5);
+}
+
+/* The dialog takes focus on open so Tab reaches its controls, not a ring. */
+.practice .ramp-panel:focus {
+  outline: none;
+}
+
+.practice .ramp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--color-text);
+  font-size: 11.5px;
+  font-weight: 650;
+}
+
+.practice .ramp-field {
+  display: grid;
+  gap: 5px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.practice .ramp-field > span {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.practice .ramp-field b {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.practice .ramp-field input[type="range"] {
+  width: 100%;
+  height: 16px;
+}
+
+.practice .ramp-field input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+}
+
+.practice .ramp-field input[type="range"]::-webkit-slider-thumb {
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+}
+
+.practice .ramp-field select {
+  width: 100%;
+}
+
+.practice .ramp-summary,
+.practice .ramp-now {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.practice .ramp-now {
+  color: var(--color-accent);
+}
+
+.practice .ramp-reset {
+  width: 100%;
+  height: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    border-color 0.16s ease,
+    background-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.practice .ramp-reset:hover {
+  border-color: var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--color-text);
+}

@@ -1,0 +1,49 @@
+/* Стили нативной страницы практики.
+   Значения, отступы и градиенты фиксированы; отличается только оболочка:
+   - все правила скоуплены корнем `.practice`, потому что в хабе живут и другие
+     страницы, и общие селекторы (`select`, `input[type="range"]`,
+     `.field`) не должны на них влиять;
+   - id-селекторы (`#loopBtn`, `#muteBtn`, `#currentTime`, `#extraBtn`) заменены
+     классами, потому что у каждого компонента Vue своя разметка;
+   - `body.is-playing` стал `.practice.is-playing`;
+   - `texts.js` и `ui.js` не переносятся: тексты — локали, тосты — `useUiStore`.
+
+   Токены (`--color-*`, `--radius-*`, `--ease-out`, `--touch-target`) приходят из
+   `styles/tokens.css`; ниже — только отклонения по правилу `docs/ui.md`. */
+
+@import "./stage.css";
+@import "./transport.css";
+@import "./barloop.css";
+@import "./hintbar.css";
+@import "./chords.css";
+@import "./responsive.css";
+
+.practice {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 0;
+
+  /* Панели полупрозрачные, чтобы сквозь них виднелся градиент сцены. */
+  --color-surface: rgba(16, 21, 31, 0.86);
+  /* Карточки скруглены на шаг больше общего: 20px вместо 14px. */
+  --radius-md: var(--radius-lg);
+  /* Цвета пальцев — собственный словарь, а не токены дизайн-системы. */
+  --f0: #93a3ba;
+  --f1: #ff8a4c;
+  --f2: #61e28f;
+  --f3: #4cc9f0;
+  --f4: #c084fc;
+}
+
+/* Мобильная оболочка хаба отдаёт практике весь экран: шапка скрыта,
+   отступы страницы нулевые (см. `pages.css`), поэтому внутренние ряды
+   держат воздух сами. */
+@media (max-width: 991.98px) {
+  .practice {
+    gap: 6px;
+    padding: 8px;
+  }
+}

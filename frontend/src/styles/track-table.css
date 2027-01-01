@@ -1,0 +1,314 @@
+/* Catalog table: the same random sample as the card grid, one line per track.
+   The title cell keeps the remaining width and truncates, so a long name never
+   stretches the row. Narrow screens drop the parameter columns instead of
+   scrolling sideways: the table stays a table with a title and the actions. */
+
+.track-table-wrap {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.track-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--text-md);
+}
+
+.track-table__th {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-strong);
+  background: var(--color-surface-2);
+  color: var(--color-text-faint);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.track-table__th:first-child {
+  border-top-left-radius: var(--radius-sm);
+}
+
+.track-table__th:last-child {
+  border-top-right-radius: var(--radius-sm);
+}
+
+/* Fixed layout takes the column widths from the header row. The shares are
+   sized so that the widest value of every column fits without clipping at the
+   narrowest width where the column is still visible (1001px): the Russian
+   "Гармонический мажор" is 157px wide, "ТОНАЛЬНОСТЬ" plus the sort arrow is
+   114px. The name field keeps a fixed 30% instead of absorbing the whole free
+   width, so the parameters sit next to it instead of hugging the right edge. */
+.track-table__th:first-child,
+.track-table__cell--title {
+  width: 30%;
+}
+
+.track-table__col--key {
+  width: 15%;
+}
+
+.track-table__col--mode {
+  width: 20%;
+}
+
+.track-table__col--bpm {
+  width: 8%;
+}
+
+.track-table__col--strings {
+  width: 10%;
+}
+
+/* Three square buttons plus the cell padding; the rest of the row's slack ends
+   up here, and the buttons stay right-aligned. */
+.track-table__th--actions,
+.track-table__cell--actions {
+  width: 17%;
+}
+
+.track-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.track-table__sort:hover {
+  color: var(--color-text);
+}
+
+.track-table__sort:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.track-table__th[aria-sort="ascending"],
+.track-table__th[aria-sort="descending"] {
+  color: var(--color-accent);
+}
+
+.track-table__row {
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.track-table__row:hover {
+  background: var(--color-surface-2);
+}
+
+.track-table__cell {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  white-space: nowrap;
+  /* A value that does not fit is clipped in place: `table-layout: fixed` keeps
+     the column at its width, so without this the text paints over the next
+     column. The full value stays in the cell's `title`. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-table__row:last-child .track-table__cell {
+  border-bottom: 0;
+}
+
+.track-table__row:last-child .track-table__cell:first-child {
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.track-table__row:last-child .track-table__cell:last-child {
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.track-table__cell--title {
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+}
+
+.track-table__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* The full name stays in the `title` attribute: the row keeps one line. */
+.track-table__title {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: var(--weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* In the library the title is the way into the practice page: the row must
+   still read as one line, so the link keeps the truncation and only colours
+   itself on hover. */
+.track-table__title--link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.track-table__title--link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.track-table__dash {
+  color: var(--color-text-faint);
+}
+
+.track-table__cell--actions {
+  padding: var(--space-1) var(--space-3);
+}
+
+.track-table__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+}
+
+/* The listen button is an icon here, so it must not take the free space that
+   the card footer gives it. */
+.track-table__actions .player__toggle {
+  flex: 0 0 auto;
+}
+
+/* ---------- loading skeleton ---------- */
+
+/* The placeholder repeats the table's own column shares, so the swap to the
+   real rows does not jump: a header bar plus six rows of the same six cells. */
+.track-table-skeleton {
+  --skeleton-columns: minmax(0, 30%) 15% 20% 8% 10% minmax(0, 1fr);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+}
+
+.track-table-skeleton__head,
+.track-table-skeleton__row {
+  display: grid;
+  grid-template-columns: var(--skeleton-columns);
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-h);
+}
+
+.track-table-skeleton__head {
+  height: 32px;
+  margin: calc(var(--space-3) * -1) calc(var(--space-3) * -1) 0;
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--color-surface-2);
+}
+
+/* The base `.skeleton` is `surface-2`, which is also the header's own
+   background: the header bars need a lighter fill to be visible at all. */
+.track-table-skeleton__head .skeleton {
+  width: 40%;
+  height: 8px;
+  background: var(--color-border-strong);
+}
+
+/* Bars shorter than the cell read as text instead of a filled row. */
+.track-table-skeleton__row > .skeleton--line:first-child {
+  width: 70%;
+}
+
+.track-table-skeleton__row > .skeleton--line:not(:first-child) {
+  width: 45%;
+}
+
+/* ---------- narrow screens ---------- */
+
+/* With two columns left the shares stop making sense: the title takes the free
+   width again and the parameters keep their pixel widths. */
+@media (max-width: 1000px) {
+  .track-table__col--key,
+  .track-table__col--mode {
+    display: none;
+  }
+
+  .track-table__th:first-child,
+  .track-table__cell--title {
+    width: auto;
+  }
+
+  .track-table__col--bpm {
+    width: 72px;
+  }
+
+  .track-table__col--strings {
+    width: 88px;
+  }
+
+  .track-table__th--actions,
+  .track-table__cell--actions {
+    width: 132px;
+  }
+
+  /* The placeholder drops the same two columns as the table. */
+  .track-table-skeleton {
+    --skeleton-columns: minmax(0, 1fr) 72px 88px 132px;
+  }
+
+  .track-table-skeleton__head > :nth-child(2),
+  .track-table-skeleton__head > :nth-child(3),
+  .track-table-skeleton__row > :nth-child(2),
+  .track-table-skeleton__row > :nth-child(3) {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .track-table__col--bpm,
+  .track-table__col--strings {
+    display: none;
+  }
+
+  .track-table__th--actions,
+  .track-table__cell--actions {
+    width: 152px;
+  }
+
+  .track-table-skeleton {
+    --skeleton-columns: minmax(0, 1fr) 152px;
+  }
+
+  .track-table-skeleton__head > :nth-child(4),
+  .track-table-skeleton__head > :nth-child(5),
+  .track-table-skeleton__row > :nth-child(4),
+  .track-table-skeleton__row > :nth-child(5) {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .track-table__th--actions,
+  .track-table__cell--actions {
+    width: 164px;
+  }
+}

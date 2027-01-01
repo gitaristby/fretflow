@@ -1,0 +1,178 @@
+/* ───────────────────────── responsive ───────────────────────── */
+
+/* Mobile: the hub owns the title, and hints only take up stage space. */
+@media (max-width: 992px) {
+  .practice .hintbar {
+    display: none;
+  }
+
+  .practice .stage {
+    border-radius: 15px;
+  }
+
+  .practice .transport {
+    padding: 9px 11px 10px;
+    border-radius: 14px;
+  }
+
+  .practice .transport-settings {
+    gap: 8px 10px;
+    overflow: visible;
+  }
+
+  /* The hub owns the title, and the bar counter plate would cover notes. */
+  .practice .stage-topline {
+    display: none;
+  }
+
+  .practice .chord-chip {
+    height: 24px;
+    padding: 0 6px;
+    font-size: 13px;
+  }
+
+  .practice .time-display {
+    min-width: 72px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 590px) {
+  .practice .transport-main {
+    gap: 7px;
+  }
+
+  .practice .play-btn {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .practice .icon-btn {
+    width: 33px;
+    height: 33px;
+    flex-basis: 33px;
+  }
+
+  /* The panel is wider than the footer, so pin it to the viewport edges. */
+  .practice .ramp-panel {
+    position: fixed;
+    right: 10px;
+    bottom: 92px;
+    left: 10px;
+    width: auto;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  /* The chord popover becomes a bottom sheet above the transport on phones. */
+  .practice .chord-popover {
+    top: auto;
+    right: 10px;
+    bottom: 96px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+    max-height: 62vh;
+  }
+
+  .practice .time-display {
+    min-width: 0;
+    font-size: 0;
+  }
+
+  .practice .time-display span:not(.time-sep) {
+    font-size: 10.5px;
+  }
+
+  .practice .time-sep {
+    display: none;
+  }
+
+  .practice .time-current::after {
+    content: " /";
+    color: var(--color-text-faint);
+  }
+
+  .practice .transport-settings {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .practice .field {
+    flex: 1 1 auto;
+  }
+
+  .practice .string-labels {
+    left: 8px;
+  }
+
+  .practice .string-label {
+    width: 36px;
+  }
+}
+
+/* The toggle button adds one more control to the main row, so very narrow
+   screens tighten the buttons instead of pushing the seek bar out. */
+@media (max-width: 420px) {
+  .practice .transport-main {
+    gap: 5px;
+  }
+
+  .practice .play-btn {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+
+  .practice .icon-btn {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .practice .seek-wrap {
+    min-width: 40px;
+  }
+}
+
+/* Touch screens cannot hover: the toggle button opens the same drawer, which
+   keeps floating above the footer instead of pushing the stage around. */
+@media (hover: none) {
+  .practice .transport-extra-panel {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}
+
+/* Hover-capable desktops already open the drawer on hover, so the toggle
+   button there would be redundant. */
+@media (hover: hover) and (min-width: 993px) {
+  .practice .extra-btn {
+    display: none;
+  }
+}
+
+/* `prefers-reduced-motion`: the note flashes, the hit ripples and the ball
+   bounce are the noisy part; the fretboard still scrolls, because that is the
+   playhead, not decoration. */
+@media (prefers-reduced-motion: reduce) {
+  .practice *,
+  .practice *::before,
+  .practice *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* The speed flash stays visible for its 0.9 s, just without the pulse. */
+  .practice .speed-flash {
+    animation: none !important;
+    transform: translate(-50%, -50%);
+  }
+
+  /* The pulse option is disabled in the panel; hide any stale strip too. */
+  .practice .beat-pulse {
+    display: none;
+  }
+}

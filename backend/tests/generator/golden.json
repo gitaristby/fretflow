@@ -1,0 +1,136 @@
+{
+  "melody": [
+    {
+      "seed": 1,
+      "bars": 8,
+      "mode": "major",
+      "key": "C",
+      "strings": 4,
+      "form": "auto",
+      "md5": "4239ab9f15be9e8fe4d278d0996130a8"
+    },
+    {
+      "seed": 42,
+      "bars": 16,
+      "mode": "major",
+      "key": "G",
+      "strings": 3,
+      "form": "auto",
+      "md5": "5c5566dcb4b4ca6ac8201bb06fa49a93"
+    },
+    {
+      "seed": 7,
+      "bars": 32,
+      "mode": "minor",
+      "key": "A",
+      "strings": 4,
+      "form": "aaba",
+      "md5": "ab3fd12b1f624f8075a8dfb30060aafb"
+    },
+    {
+      "seed": 5,
+      "bars": 8,
+      "mode": "harmonic_minor",
+      "key": "A",
+      "strings": 4,
+      "form": "auto",
+      "md5": "330676dd3ed2b3eca64f994db7cc582f"
+    },
+    {
+      "seed": 31,
+      "bars": 8,
+      "mode": "harmonic_major",
+      "key": "C",
+      "strings": 4,
+      "form": "auto",
+      "md5": "51ae53c4c0c5c04c4da42d03cbc1656b"
+    },
+    {
+      "seed": 32,
+      "bars": 16,
+      "mode": "dorian",
+      "key": "D",
+      "strings": 4,
+      "form": "aa",
+      "md5": "fb6e3b072b287334733bec809ad5f361"
+    },
+    {
+      "seed": 33,
+      "bars": 32,
+      "mode": "mixolydian",
+      "key": "G",
+      "strings": 4,
+      "form": "aaba",
+      "md5": "094669c1f40db5f3fecb30876bca96b1"
+    }
+  ],
+  "borrowed": [
+    {
+      "seed": 1,
+      "bars": 8,
+      "mode": "major",
+      "key": "C",
+      "strings": 4,
+      "form": "aa",
+      "borrowed": "auto",
+      "md5": "397562b1d4d010095552608f2249720e"
+    }
+  ],
+  "midi": {
+    "c0": "f23df61de86c669bf229f2c180d4fc58",
+    "c1": "a9b8bf3d88163df994690a653b4bab74",
+    "c2": "fd55b2cc889c8e676254d10f4955b404",
+    "c3": "c9e7e6a8a2de809f49f3da8ff06a2954",
+    "c4": "935f9b1e393607e729af9f5c51dfbfbb",
+    "c5": "5836ed53784d7ddb564f8e44fbbf93e4",
+    "c6": "d2249ca215f7b4ac703d1e921754489e",
+    "c7": "3b66e76d951cb0431cac416dc62ce093",
+    "c8": "eaab78ae1ed285a8e09944cc565a6a59",
+    "c9": "4dafe42ba3446e6a03fe568a1ceec404",
+    "c10": "fe4f9c8d6bd42591219d9d6af4fd117b",
+    "c11": "cabd9e226c2258db2542745522985930",
+    "c12": "175cfbe1c1809fd03f82fa1a81a3a420",
+    "c13": "d6af1659dc9d7dc42827812b6eb26031",
+    "c14": "5adea4e32171835f1e8c55a5fb659e28",
+    "c15": "eb735a3e08632df692825bb40918d667",
+    "c16": "80d9efce8fef99208e86d179baee8270",
+    "c17": "04a5c652ea6888f1000ded8b0b923281",
+    "c18": "f9e3c4420fe027c0108ef817768792e7",
+    "c19": "906fb98d62a7225c3ea0cf1ea39e217d",
+    "c20": "34a9dc29936238a1037b4a9192c4d88c",
+    "c21": "78e9d1d40b4f372c8c5f9e560e74f416",
+    "c22": "f2d8ea9911278add44a45649e4632399",
+    "c23": "95543e44fa7a6767865ca4700e594240",
+    "c24": "a0f522c0939ad8db6dff8c495aa1b8cf",
+    "c25": "35810fa5c5e912a9aa16ef59345b85bd",
+    "c26": "81d8b9108ec250e129b107010c210fd2",
+    "c27": "dd4c2b94d8cd054c787457d5b0d37df5",
+    "c28": "01b860ac8ca39011864585e8e233a944",
+    "c29": "ed9e5a38dc5ed6a58ffa7c9f967db114"
+  },
+  "base": [
+    {
+      "seed": 1,
+      "guitar": "d726913ffb2f560fc010d1281b200f4b",
+      "piano": "038f39c765dec89c099e94c9d29bfbb0"
+    },
+    {
+      "seed": 42,
+      "bpm": 80,
+      "key": "G",
+      "bars": 16,
+      "strings": 3,
+      "guitar": "9cdb3a1f009c9f8d7d2945a2c765c3cd",
+      "piano": "588d8c81f022b5a284ae394fd73551b3"
+    },
+    {
+      "seed": 7,
+      "mode": "minor",
+      "key": "A",
+      "bars": 32,
+      "form": "aaba",
+      "guitar": "bca69e6b2c588e86158789347bd93f39",
+      "piano": "7c439bface6bc215936c115fe325b41e"
+    }
+  ]
+}
